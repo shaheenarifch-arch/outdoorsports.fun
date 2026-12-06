@@ -177,5 +177,19 @@
     "google_quality_passed": true,
     "eeat_score": 100,
     "seo_aeo_score": 9.41
+  },
+  {
+    "keyword": "best 30l hiking backpack",
+    "title": "How to Choose the Best 30L Hiking Backpack: Compared",
+    "description": "Looking for the best 30L hiking backpack? Compare 25L and 40L tactical packs and a breathable AirLite pack, with a buying checklist and quick FAQs.",
+    "file": "best-30l-hiking-backpack.html",
+    "date": "2026-12-06",
+    "archetype": "comparison",
+    "archetype_confidence": 0.59,
+    "risk_level": "low",
+    "requires_human_review": false,
+    "google_quality_passed": true,
+    "eeat_score": 100,
+    "seo_aeo_score": 9.56
   }
 ]
