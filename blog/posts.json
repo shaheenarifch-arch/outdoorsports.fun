@@ -149,5 +149,19 @@
     "google_quality_passed": true,
     "eeat_score": 100,
     "seo_aeo_score": 10.0
+  },
+  {
+    "keyword": "best camping chairs",
+    "title": "How to Choose the Best Camping Chairs: Buyer's Guide",
+    "description": "Learn how to choose the best camping chairs by weight, frame, support, and size, with example models from Traverseon and VEVOR to compare options.",
+    "file": "best-camping-chairs.html",
+    "date": "2026-12-06",
+    "archetype": "buying_guide",
+    "archetype_confidence": 0.64,
+    "risk_level": "low",
+    "requires_human_review": false,
+    "google_quality_passed": true,
+    "eeat_score": 100,
+    "seo_aeo_score": 9.26
   }
 ]
