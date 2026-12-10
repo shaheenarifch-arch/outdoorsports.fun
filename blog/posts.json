@@ -191,5 +191,19 @@
     "google_quality_passed": true,
     "eeat_score": 100,
     "seo_aeo_score": 9.56
+  },
+  {
+    "keyword": "best camping stove",
+    "title": "Best Camping Stove Options by Use Case and Fuel Type",
+    "description": "Find the best camping stove for your trip. Compare gas, infrared, heater and wood stove options by use case, with trade-offs and buying criteria.",
+    "file": "best-camping-stove.html",
+    "date": "2026-12-10",
+    "archetype": "best_products",
+    "archetype_confidence": 0.78,
+    "risk_level": "low",
+    "requires_human_review": false,
+    "google_quality_passed": true,
+    "eeat_score": 100,
+    "seo_aeo_score": 9.41
   }
 ]
