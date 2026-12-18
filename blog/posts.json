@@ -219,5 +219,19 @@
     "google_quality_passed": true,
     "eeat_score": 100,
     "seo_aeo_score": 9.55
+  },
+  {
+    "keyword": "best camping table",
+    "title": "Best Camping Table: Picks by Use Case and Setup",
+    "description": "Find the best camping table for your setup. Compare compact side tables, kitchen stations and low-profile folding options by use case, with trade-offs.",
+    "file": "best-camping-table.html",
+    "date": "2026-12-18",
+    "archetype": "best_products",
+    "archetype_confidence": 0.78,
+    "risk_level": "low",
+    "requires_human_review": false,
+    "google_quality_passed": true,
+    "eeat_score": 100,
+    "seo_aeo_score": 9.71
   }
 ]
