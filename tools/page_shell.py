@@ -53,7 +53,7 @@ def footer(form, es):
         legal = "© 2026 outdoorsports.fun. Los nombres de productos y marcas pertenecen a sus dueños. Este sitio no lo gestiona ninguna de las marcas."
     else:
         t = ("Independent guide to hand-picked outdoor gear from trusted brands.", "Trips", "Site", "Policy")
-        site = [("/blog/", "Guides"), ("/about/", "About us"), ("/contact/", "Contact us"), ("/sitemap.xml", "Sitemap")]
+        site = [("/blog/", "Guides"), ("/about/", "About us"), ("/contact/", "Contact us")]
         policy = [("/affiliate-disclosure/", "Affiliate disclosure"), ("/privacy/", "Privacy policy"), ("/terms/", "Terms of use")]
         legal = "© 2026 outdoorsports.fun. All product names and trademarks are the property of their respective owners. This site is not operated by any featured brand."
     news = f'<div class="osf-news"><p>Get new picks and deals by email</p>{form}</div>' if form else ""
