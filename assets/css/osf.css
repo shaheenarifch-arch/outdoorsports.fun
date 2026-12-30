@@ -131,12 +131,15 @@ footer .legal{max-width:1400px;margin:0 auto;padding-top:18px;border-top:1px sol
  .trip-top,.there .in,.letter .in{grid-template-columns:1fr}
 }
 @media(max-width:640px){
- .bar{padding:14px 0}.bar nav{gap:16px}.logo{font-size:19px}.bar .wide{display:none}
+ .bar{padding:14px 0}.bar nav{gap:16px}.logo{font-size:19px;white-space:nowrap}.bar .wide{display:none}
  .trips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--pad)*-1);padding:0 var(--pad) 8px;scrollbar-width:none}
  .trips button{flex:none}
  .gear{grid-template-columns:repeat(3,1fr);grid-template-rows:none;grid-auto-rows:29vw;aspect-ratio:auto;max-height:none;gap:10px}
  .gear a:nth-child(n){grid-area:auto}.gear a:nth-child(1){grid-area:span 2/span 2}
- .shelf,.grp .shelf{grid-template-columns:1fr 1fr;gap:26px 14px}
+ .grp .shelf{grid-template-columns:1fr 1fr;gap:26px 14px}
+ .trip .in>.shelf{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--pad)*-1);padding:0 var(--pad) 12px}
+ .trip .in>.shelf .it{flex:0 0 56vw;scroll-snap-align:center}
+ .trip-top{margin-bottom:20px}
  .it b{font-size:16px}
  .letter .row{flex-direction:column;gap:8px}
  .letter input[type=email]{flex:none}
