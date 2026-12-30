@@ -87,6 +87,9 @@ body.osf::before{content:"";position:absolute;inset:0 0 auto;height:820px;z-inde
 .osf .guides br{display:none}
 .osf .guides .meta{display:block;margin:4px 0}
 
+@media(min-width:1001px){.osf .guides li:last-child:nth-child(3n+1){grid-column:1/-1;display:grid;grid-template-columns:1fr 2fr;grid-template-rows:auto auto 1fr;column-gap:28px;border-top:1px solid var(--line);padding-top:32px}.osf .guides li:last-child:nth-child(3n+1) .g-i{grid-row:1/-1}}
+.osf.guides-page .back:has(a[href="/blog/"]){display:none}
+
 /* UAE, Saudi and Spanish pages */
 .osf main.wrap:has(>.gx){max-width:calc(1240px + var(--pad)*2)!important}
 .osf .gx-hero img,.osf .gx-t{border-radius:0}

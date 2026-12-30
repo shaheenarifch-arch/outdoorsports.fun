@@ -9,7 +9,7 @@ Try it here first:  python3 tools/page_shell.py --check
 import html, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CSS = '<link rel="stylesheet" href="/assets/css/osf-pages.css?v=2" data-osf>'
+CSS = '<link rel="stylesheet" href="/assets/css/osf-pages.css?v=3" data-osf>'
 TRIPS = [("camp", "Camp"), ("hike", "Hike and run"), ("hunt", "Hunt"), ("boat", "Fish and boat"),
          ("ride", "Ride"), ("train", "Train at home"), ("backyard", "Backyard")]
 TRIPS_ES = ["Acampar", "Senderismo y running", "Caza", "Pesca y barco", "Bici", "Entrenar en casa", "Jardín"]
@@ -63,24 +63,45 @@ def footer(form, es):
             f'<div><h3>{t[3]}</h3><ul>{links(policy)}</ul></div></div><div class="foot-end"><p class="legal">{legal}</p>{BADGE}</div></footer>')
 
 
-def thumb(slug):
-    """The guide's own hero photo, or the real ground photo of its trip when it has none."""
+# Card photos for guides whose own page has no fitting photo (Unsplash, all real photos).
+CARD = {"outdoor-fun-sports-healthy-lifestyle": "1591268245679-cb25f3116aa8", "best-camping-table": "1681263910901-a7285c1aea30",
+        "koa-tent-sites-vs-rv-sites-vs-cabins": "1681263655662-0592fbcec3e1", "best-bike-racks-by-vehicle-type": "1583073438286-344990a97638",
+        "first-time-camping-gear-checklist": "1508873696983-2dfd5898f08b", "best-lightweight-camping-tent-for-backpacking-trips": "1746824104470-3a57228b1780",
+        "best-outdoor-gear-2026-guide": "1585365341416-307e4fa22402", "camping-fridge-vs-cooler-which-to-buy": "1550720295-a59523cb8872",
+        "how-to-load-ebike-with-ramp-no-back-pain": "1624243519828-52a0f2c88af3", "whitetail-elk-hunting-kits-whats-included": "1606003115704-2a8a55b3a398"}
+# For later posts that arrive without a photo: the first one here that no other card uses.
+SPARE = {"camp": ["1623431634704-e9d3ddf416f4", "1599533680895-745e30418674", "1775153014248-958ec46151d4", "1698521660341-2392b5639034"],
+         "ride": ["1681261669206-c653789dc7bb", "1705333843245-96800e365473"], "hunt": ["1509034363274-3c9512645864"],
+         "hike": ["1782212790904-5b658b182ffc", "1797395993328-32359be49215"]}
+
+
+def thumb(slug, used):
+    """Best photo for a guide card, never the same one twice."""
+    unsplash = lambda i: f"https://images.unsplash.com/photo-{i}?auto=format&amp;fit=crop&amp;q=60&amp;w=700&amp;h=440"
+    options = [unsplash(CARD[slug])] if slug in CARD else []
+    if (ROOT / "images/blog" / f"{slug}.jpg").exists():
+        options.append(f"/images/blog/{slug}.jpg")
     for p in (ROOT / "blog" / f"{slug}.html", ROOT / "blog" / slug / "index.html"):
         if p.exists():
             m = re.search(r'<figure class="hero-image".*?<img[^>]*src="([^"]+)"', p.read_text(encoding="utf-8"), re.S)
-            if m and not re.search(r"og-image|display-ad|cdn\.shopify|vevor", m.group(1)):
-                return m.group(1).replace("https://outdoorsports.fun", "")
-    return f"https://images.unsplash.com/photo-{GROUND[trip(slug)]}?auto=format&amp;fit=crop&amp;q=60&amp;w=700&amp;h=440"
+            if m and not re.search(r"og-image|display-ad", m.group(1)):
+                options.append(m.group(1).replace("https://outdoorsports.fun", ""))
+    options += [unsplash(i) for i in SPARE.get(trip(slug), []) + [GROUND[trip(slug)]]]
+    best = next((o for o in options if o not in used), options[-1])
+    used.add(best)
+    return best
 
 
 def guide_list(s):
+    used = set()
     def item(m):
         body = re.sub(r'<a class="g-i".*?</a>', "", m.group(1), flags=re.S)
         a = re.search(r'<a href="([^"]+)"', body)
         if not a:
             return m.group(0)
+        body = body.replace(" | Outdoor Sports Fun</a>", "</a>")
         slug = a.group(1).replace("/blog/", "").strip("/")
-        return f'<li><a class="g-i" href="{a.group(1)}" tabindex="-1" aria-hidden="true"><img src="{thumb(slug)}" alt="" width="700" height="440" loading="lazy" decoding="async"></a>{body}</li>'
+        return f'<li><a class="g-i" href="{a.group(1)}" tabindex="-1" aria-hidden="true"><img src="{thumb(slug, used)}" alt="" width="700" height="440" loading="lazy" decoding="async"></a>{body}</li>'
     i = s.find("<h2>All guides</h2>")
     if i < 0:
         return s
